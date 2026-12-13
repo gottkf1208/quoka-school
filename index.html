@@ -224,7 +224,7 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-.04em;font-w
 .qs[data-mode=zoom] .qmap{opacity:0}
 .qs[data-mode=room]{height:500px}.qs[data-mode=room] .qmap{visibility:hidden}
 .qs[data-mode=room] .qroom{opacity:1;pointer-events:auto}
-@media(max-width:860px){.qmap{padding:14px 6px 12px}.pin{padding:4px 7px 3px;border-radius:9px}.pin b{font-size:11px}.pin small{display:none}.pin i{border-radius:9px}.qs[data-mode=room]{height:540px}}
+@media(max-width:860px){.qmap{padding:14px 6px 12px}.pin{padding:4px 7px 3px;border-radius:9px}.pin b{font-size:11px}.pin small{display:none}.pin i{border-radius:9px}.qs[data-mode=room]{height:560px}.qback{right:auto;left:50%;top:auto;bottom:12px;transform:translateX(-50%)}.qcap p{display:none}}
 .qout{position:absolute;inset:0;z-index:5;overflow:hidden;background:#1d1a2a;transition:opacity .6s}
 .qfront img,.qdoor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .qfront img{object-position:54% 57%;transform-origin:58% 62%;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
@@ -489,8 +489,8 @@ function load(){if(!f.src){f.src=f.dataset.src}}
 f.addEventListener('load',()=>{ready=true;ld.classList.add('off');if(want!==null)send(want)});
 function send(i){try{f.contentWindow.postMessage({quokaRoom:i},'*')}catch(e){}}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(q);
-q.querySelectorAll('.pin').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;load();want=i;img.style.transformOrigin=b.style.left+' '+b.style.top;img.style.transform='scale(2.4)';q.dataset.mode='zoom';setTimeout(()=>{q.dataset.mode='room';img.style.transform='';if(ready)send(i)},650)}));
-q.querySelector('.qenter').addEventListener('click',()=>{load();q.dataset.mode='in';setTimeout(()=>{q.dataset.mode='map'},1500)});
+q.querySelectorAll('.pin').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;load();want=i;img.style.transformOrigin=b.style.left+' '+b.style.top;img.style.transform='scale(2.4)';q.dataset.mode='zoom';setTimeout(()=>{q.dataset.mode='room';img.style.transform='';if(ready)send(i);q.scrollIntoView({behavior:'smooth',block:'center'})},650)}));
+q.querySelector('.qenter').addEventListener('click',()=>{load();q.dataset.mode='in';setTimeout(()=>{q.dataset.mode='map';q.scrollIntoView({behavior:'smooth',block:'center'})},1500)});
 q.querySelector('.qexit').addEventListener('click',()=>{q.dataset.mode='out'});
 q.querySelector('.qback').addEventListener('click',()=>{q.dataset.mode='map';q.scrollIntoView({behavior:'smooth',block:'center'})});
 })();
