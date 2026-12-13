@@ -204,6 +204,10 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-.04em;font-w
 .simhd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
 .simf{position:relative;height:480px;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(120,20,40,.14),0 0 0 1px rgba(200,32,61,.12);background:#f2f4f8}
 .simf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.simld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f7f8fb;color:#8a1d33;font-weight:700;font-size:15px;transition:opacity .4s;z-index:2}
+.simld.off{opacity:0;pointer-events:none}
+.simld i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(200,32,61,.15);border-top-color:#C8203D;animation:simsp 1s linear infinite}
+@keyframes simsp{to{transform:rotate(360deg)}}
 @media(max-width:860px){.simhd{flex-direction:column;align-items:flex-start}.simf{height:520px}}
 /* card news */
 .car{position:relative;margin-top:26px}
@@ -297,7 +301,7 @@ footer .lg{background:#fff;border-radius:999px;padding:7px 14px;display:flex}foo
 <section class="band sim" id="school">
   <div class="wrap">
     <div class="simhd"><div><h2>쿼카 학교 시뮬레이터</h2><p class="lede">다섯 분과가 교실 하나씩을 맡은 학교예요. 화살표로 교실을 넘기고, 끌어서 돌려 보세요.</p></div><a class="btn b-c" href="school/index.html" target="_blank" rel="noopener">크게 보기 ↗</a></div>
-    <div class="simf"><iframe src="school/index.html" title="쿼카 학교 3D 시뮬레이터" loading="lazy" allow="fullscreen"></iframe></div>
+    <div class="simf"><div class="simld"><i></i>쿼카 학교를 불러오는 중이에요…</div><iframe src="school/index.html" title="쿼카 학교 3D 시뮬레이터" loading="lazy" allow="fullscreen" onload="this.previousElementSibling.classList.add('off')"></iframe></div>
   </div>
 </section>
 
@@ -328,7 +332,7 @@ footer .lg{background:#fff;border-radius:999px;padding:7px 14px;display:flex}foo
     <details><summary>우리 지역에서도 함께할 수 있나요?</summary><p>네, 전국 어디서나 함께해요. 원격 모임과 연수도 있어요.</p></details>
     
     <details><summary>겨울방학에 해외에 있어요. 안내를 놓치면 어떡하죠?</summary><p>1월 초 안내는 문자로 보내 드려요. 신청서에서 "이메일로도 안내해 주세요"에 체크하고 이메일 주소를 적어 주시면 같은 날, 같은 내용을 이메일로도 보내 드려요. 해외에 계시는 동안에도 문자함을 한 번씩 확인해 주세요.</p></details>
-    <details><summary>분과는 언제 정하나요?</summary><p>신청서에 관심 분과를 적어 주시고, 총회 뒤 분과 모임이 시작될 때 최종으로 정해요. 테스트 결과는 참고만 해 주세요.</p></details>
+    <details><summary>분과는 언제 정하나요?</summary><p>신청서에 관심 분과를 적어 주시고, 분과 모임이 시작될 때 최종으로 정해요. 테스트 결과는 참고만 해 주세요.</p></details>
   </div></div>
 </section>
 
