@@ -208,6 +208,23 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-.04em;font-w
 .simld.off{opacity:0;pointer-events:none}
 .simld i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(200,32,61,.15);border-top-color:#C8203D;animation:simsp 1s linear infinite}
 @keyframes simsp{to{transform:rotate(360deg)}}
+.qs{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(120,20,40,.14),0 0 0 1px rgba(200,32,61,.12);background:radial-gradient(120% 90% at 50% 40%,#fff 0%,#fdeef1 60%,#f8dbe1 100%)}
+.qmap{padding:26px 26px 18px;transition:opacity .45s}
+.qimg{position:relative;max-width:1060px;margin:0 auto;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.qimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(120,20,40,.22))}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 13px 6px;border:0;border-radius:12px;background:#fff;color:#1a1a1a;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(60,10,20,.22),inset 0 -3px 0 var(--c);transition:transform .2s}
+.pin b{font-size:15px;font-weight:800;line-height:1.2}.pin small{font-size:11px;color:var(--c);font-weight:700}
+.pin i{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);border-radius:12px;border:2px solid var(--c);animation:pinp 2.2s ease-out infinite;pointer-events:none}
+@keyframes pinp{0%{opacity:.8;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+.pin:hover,.pin:focus-visible{transform:translate(-50%,-50%) scale(1.08);z-index:3}
+.qhint{text-align:center;margin:12px 0 0;color:#8a1d33;font-weight:700;font-size:14px}
+.qroom{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s;background:#fff}
+.qroom iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.qback{position:absolute;right:14px;top:14px;z-index:4;border:0;border-radius:999px;padding:9px 16px;background:#C8203D;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(200,32,61,.3)}
+.qs[data-mode=zoom] .qmap{opacity:0}
+.qs[data-mode=room]{height:500px}.qs[data-mode=room] .qmap{visibility:hidden}
+.qs[data-mode=room] .qroom{opacity:1;pointer-events:auto}
+@media(max-width:860px){.qmap{padding:14px 6px 12px}.pin{padding:4px 7px 3px;border-radius:9px}.pin b{font-size:11px}.pin small{display:none}.pin i{border-radius:9px}.qs[data-mode=room]{height:540px}}
 @media(max-width:860px){.simhd{flex-direction:column;align-items:flex-start}.simf{height:520px}}
 /* card news */
 .car{position:relative;margin-top:26px}
@@ -300,8 +317,11 @@ footer .lg{background:#fff;border-radius:999px;padding:7px 14px;display:flex}foo
 
 <section class="band sim" id="school">
   <div class="wrap">
-    <div class="simhd"><div><h2>쿼카 학교 시뮬레이터</h2><p class="lede">다섯 분과가 교실 하나씩을 맡은 학교예요. 화살표로 교실을 넘기고, 끌어서 돌려 보세요.</p></div><a class="btn b-c" href="school/index.html" target="_blank" rel="noopener">크게 보기 ↗</a></div>
-    <div class="simf"><div class="simld"><i></i>쿼카 학교를 불러오는 중이에요…</div><iframe src="school/index.html" title="쿼카 학교 3D 시뮬레이터" loading="lazy" allow="fullscreen" onload="this.previousElementSibling.classList.add('off')"></iframe></div>
+    <div class="simhd"><div><h2>쿼카 학교 시뮬레이터</h2><p class="lede">다섯 분과가 교실 하나씩을 맡은 학교예요. 지도에서 교실을 누르면 3D 교실로 들어가요.</p></div><a class="btn b-c" href="school/index.html" target="_blank" rel="noopener">크게 보기 ↗</a></div>
+    <div class="qs" data-mode="map">
+      <div class="qmap"><div class="qimg"><img src="school-map.webp" alt="쿼카 학교 전체 모습. 상담실, 다목적실, 방송실, 컴퓨터실, 과학실이 있어요." width="1512" height="797"><button class="pin" style="left:38.4%;top:17%;--c:#E0607A" data-i="0" aria-label="상담실 교실로 들어가기, AI사회정서"><i></i><b>상담실</b><small>AI사회정서</small></button><button class="pin" style="left:57.5%;top:29%;--c:#5E9E7E" data-i="1" aria-label="다목적실 교실로 들어가기, AI RAS"><i></i><b>다목적실</b><small>AI RAS</small></button><button class="pin" style="left:34.5%;top:49%;--c:#8B4C8C" data-i="3" aria-label="방송실 교실로 들어가기, AI 콘텐츠 제작"><i></i><b>방송실</b><small>AI 콘텐츠 제작</small></button><button class="pin" style="left:79.5%;top:40%;--c:#2F4A7A" data-i="2" aria-label="컴퓨터실 교실로 들어가기, AI 바이브코딩"><i></i><b>컴퓨터실</b><small>AI 바이브코딩</small></button><button class="pin" style="left:61.5%;top:70%;--c:#E39B2D" data-i="4" aria-label="과학실 교실로 들어가기, 피지컬AI"><i></i><b>과학실</b><small>피지컬AI</small></button></div><p class="qhint">교실을 누르면 안으로 들어가요</p></div>
+      <div class="qroom"><button class="qback" type="button">← 학교 지도로</button><div class="simld"><i></i>교실 문을 여는 중이에요…</div><iframe data-src="school/index.html" title="쿼카 학교 3D 교실" allow="fullscreen"></iframe></div>
+    </div>
   </div>
 </section>
 
@@ -448,4 +468,14 @@ if(!reduce){document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.
 }
 </script>
 
+<script>
+(function(){const q=document.querySelector('.qs');if(!q)return;const f=q.querySelector('iframe'),ld=q.querySelector('.simld'),img=q.querySelector('.qimg');let ready=false,want=null;
+function load(){if(!f.src){f.src=f.dataset.src}}
+f.addEventListener('load',()=>{ready=true;ld.classList.add('off');if(want!==null)send(want)});
+function send(i){try{f.contentWindow.postMessage({quokaRoom:i},'*')}catch(e){}}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(q);
+q.querySelectorAll('.pin').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;load();want=i;img.style.transformOrigin=b.style.left+' '+b.style.top;img.style.transform='scale(2.4)';q.dataset.mode='zoom';setTimeout(()=>{q.dataset.mode='room';img.style.transform='';if(ready)send(i)},650)}));
+q.querySelector('.qback').addEventListener('click',()=>{q.dataset.mode='map';q.scrollIntoView({behavior:'smooth',block:'center'})});
+})();
+</script>
 </body></html>

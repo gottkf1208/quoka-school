@@ -5527,5 +5527,10 @@ Rr(0);
   });
 })();
 </script>
+<script id="quoka-room-hook">
+(function(){function go(i){const b=document.querySelector('.room-picks button[data-room-index="'+i+'"]');if(b)b.click()}
+addEventListener('message',e=>{if(e.data&&typeof e.data.quokaRoom==='number')go(e.data.quokaRoom)});
+const m=location.hash.match(/room=(\d)/);if(m)addEventListener('load',()=>setTimeout(()=>go(+m[1]),300));})();
+</script>
 </body>
 </html>
